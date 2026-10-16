@@ -76,7 +76,7 @@ class _RegisterPageState extends State<RegisterPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF062029), NgungTuTheme.deep, Color(0xFF0A1C22)],
+            colors: [Color(0xFF062029), LenMenTheme.deep, Color(0xFF0A1C22)],
           ),
         ),
         child: SafeArea(
@@ -88,7 +88,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   children: [
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.arrow_back_rounded, color: NgungTuTheme.soft),
+                      icon: const Icon(Icons.arrow_back_rounded, color: LenMenTheme.soft),
                     ),
                     Text('Tạo tài khoản', style: Theme.of(context).textTheme.titleLarge),
                   ],
@@ -104,9 +104,9 @@ class _RegisterPageState extends State<RegisterPage> {
                     ).animate().fadeIn(duration: 350.ms),
                     const SizedBox(height: 8),
                     Text(
-                      'Chỉ cần tên, email và mật khẩu để bắt đầu theo dõi máy thu nước.',
+                      'Chỉ cần tên, email và mật khẩu để bắt đầu theo dõi thiết bị LenMen.',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: NgungTuTheme.soft.withValues(alpha: 0.7),
+                            color: LenMenTheme.soft.withValues(alpha: 0.7),
                             height: 1.4,
                           ),
                     ),
@@ -129,7 +129,7 @@ class _RegisterPageState extends State<RegisterPage> {
                         onPressed: () => setState(() => _obscure = !_obscure),
                         icon: Icon(
                           _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                          color: NgungTuTheme.soft.withValues(alpha: 0.55),
+                          color: LenMenTheme.soft.withValues(alpha: 0.55),
                         ),
                       ),
                     ),
@@ -139,8 +139,8 @@ class _RegisterPageState extends State<RegisterPage> {
                       child: FilledButton(
                         onPressed: auth.busy ? null : _submit,
                         style: FilledButton.styleFrom(
-                          backgroundColor: NgungTuTheme.aqua,
-                          foregroundColor: NgungTuTheme.deep,
+                          backgroundColor: LenMenTheme.aqua,
+                          foregroundColor: LenMenTheme.deep,
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                         ),
                         child: auth.busy
@@ -149,7 +149,7 @@ class _RegisterPageState extends State<RegisterPage> {
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.2,
-                                  color: NgungTuTheme.deep,
+                                  color: LenMenTheme.deep,
                                 ),
                               )
                             : const Text(
@@ -180,11 +180,11 @@ class _RegisterPageState extends State<RegisterPage> {
       controller: c,
       obscureText: obscure,
       keyboardType: keyboard,
-      style: const TextStyle(color: NgungTuTheme.soft, fontSize: 16),
+      style: const TextStyle(color: LenMenTheme.soft, fontSize: 16),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: NgungTuTheme.soft.withValues(alpha: 0.55)),
-        prefixIcon: Icon(icon, color: NgungTuTheme.aqua),
+        labelStyle: TextStyle(color: LenMenTheme.soft.withValues(alpha: 0.55)),
+        prefixIcon: Icon(icon, color: LenMenTheme.aqua),
         suffixIcon: suffix,
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.06),
@@ -195,7 +195,7 @@ class _RegisterPageState extends State<RegisterPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: NgungTuTheme.aqua, width: 1.4),
+          borderSide: const BorderSide(color: LenMenTheme.aqua, width: 1.4),
         ),
       ),
     );

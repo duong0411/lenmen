@@ -4,7 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:provider/provider.dart';
 
 import '../core/auth_provider.dart';
-import '../core/condenser_provider.dart';
+import '../core/lenmen_provider.dart';
 import '../core/config.dart';
 import 'theme.dart';
 import 'widgets/feedback.dart';
@@ -54,7 +54,7 @@ class _ConnectPageState extends State<ConnectPage> {
     }
 
     final auth = context.read<AuthProvider>();
-    final condenser = context.read<CondenserProvider>();
+    final condenser = context.read<LenMenProvider>();
 
     await auth.bindChip(id);
     final ok = await condenser.connectWithChip(id);
@@ -72,7 +72,7 @@ class _ConnectPageState extends State<ConnectPage> {
     );
   }
 
-  String _friendlyHint(CondenserProvider c, String chip) {
+  String _friendlyHint(LenMenProvider c, String chip) {
     if (c.connecting) return 'Đang kết nối với máy của bạn...';
     if (!c.chipBound) return 'Nhập tên chip rồi bấm Tiếp tục để xem nước và biểu đồ.';
     if (!c.mqttConnected) return 'Chưa kết nối được — hãy thử lại.';
@@ -85,7 +85,7 @@ class _ConnectPageState extends State<ConnectPage> {
 
   @override
   Widget build(BuildContext context) {
-    final c = context.watch<CondenserProvider>();
+    final c = context.watch<LenMenProvider>();
     final auth = context.watch<AuthProvider>();
     final chip = _chip.text.trim().isEmpty ? AppConfig.defaultChipId : _chip.text.trim();
     final waiting = c.chipBound && !c.canEnterSystem;
@@ -98,7 +98,7 @@ class _ConnectPageState extends State<ConnectPage> {
           gradient: LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-            colors: [Color(0xFF04181F), NgungTuTheme.deep, Color(0xFF0C2A33)],
+            colors: [Color(0xFF04181F), LenMenTheme.deep, Color(0xFF0C2A33)],
           ),
         ),
         child: Stack(
@@ -106,7 +106,7 @@ class _ConnectPageState extends State<ConnectPage> {
             Positioned(
               top: -80,
               right: -50,
-              child: _orb(220, NgungTuTheme.aqua.withValues(alpha: 0.12))
+              child: _orb(220, LenMenTheme.aqua.withValues(alpha: 0.12))
                   .animate(onPlay: (a) => a.repeat(reverse: true))
                   .scale(
                     begin: const Offset(0.96, 0.96),
@@ -117,7 +117,7 @@ class _ConnectPageState extends State<ConnectPage> {
             Positioned(
               bottom: 120,
               left: -60,
-              child: _orb(180, NgungTuTheme.ice.withValues(alpha: 0.07)),
+              child: _orb(180, LenMenTheme.ice.withValues(alpha: 0.07)),
             ),
             SafeArea(
               child: ListView(
@@ -129,27 +129,27 @@ class _ConnectPageState extends State<ConnectPage> {
                         'Chọn máy',
                         style: Theme.of(context).textTheme.titleLarge?.copyWith(
                               fontSize: 16,
-                              color: NgungTuTheme.soft.withValues(alpha: 0.85),
+                              color: LenMenTheme.soft.withValues(alpha: 0.85),
                             ),
                       ),
                       const Spacer(),
                       IconButton(
                         tooltip: 'Đăng xuất',
                         onPressed: () async {
-                          context.read<CondenserProvider>().disconnectChip();
+                          context.read<LenMenProvider>().disconnectChip();
                           await auth.clearBoundChip();
                           await auth.logout();
                         },
                         icon: Icon(
                           Icons.logout_rounded,
-                          color: NgungTuTheme.soft.withValues(alpha: 0.75),
+                          color: LenMenTheme.soft.withValues(alpha: 0.75),
                         ),
                       ),
                     ],
                   ),
                   const SizedBox(height: 20),
                   Text(
-                    'NGƯNG TỤ',
+                    'LENMEN',
                     style: Theme.of(context).textTheme.displayMedium?.copyWith(
                           fontSize: 44,
                           height: 0.95,
@@ -160,7 +160,7 @@ class _ConnectPageState extends State<ConnectPage> {
                   Text(
                     'Nhập tên chip trên máy để theo dõi cảm biến và biểu đồ.',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: NgungTuTheme.ice.withValues(alpha: 0.9),
+                          color: LenMenTheme.ice.withValues(alpha: 0.9),
                           height: 1.45,
                           fontSize: 16,
                         ),
@@ -173,18 +173,18 @@ class _ConnectPageState extends State<ConnectPage> {
                       margin: const EdgeInsets.only(bottom: 18),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
-                        color: NgungTuTheme.aqua.withValues(alpha: 0.14),
-                        border: Border.all(color: NgungTuTheme.aqua.withValues(alpha: 0.35)),
+                        color: LenMenTheme.aqua.withValues(alpha: 0.14),
+                        border: Border.all(color: LenMenTheme.aqua.withValues(alpha: 0.35)),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.check_circle_rounded, color: NgungTuTheme.aqua, size: 22),
+                          const Icon(Icons.check_circle_rounded, color: LenMenTheme.aqua, size: 22),
                           const SizedBox(width: 10),
                           Expanded(
                             child: Text(
                               _successStatus!,
                               style: const TextStyle(
-                                color: NgungTuTheme.soft,
+                                color: LenMenTheme.soft,
                                 fontWeight: FontWeight.w700,
                                 fontSize: 14,
                               ),
@@ -198,7 +198,7 @@ class _ConnectPageState extends State<ConnectPage> {
                     padding: const EdgeInsets.fromLTRB(20, 22, 20, 22),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(24),
-                      color: NgungTuTheme.panel.withValues(alpha: 0.65),
+                      color: LenMenTheme.panel.withValues(alpha: 0.65),
                       border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
                     ),
                     child: Column(
@@ -212,7 +212,7 @@ class _ConnectPageState extends State<ConnectPage> {
                         Text(
                           'Dùng đúng mã gắn trên máy ESP32 của bạn.',
                           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                color: NgungTuTheme.soft.withValues(alpha: 0.6),
+                                color: LenMenTheme.soft.withValues(alpha: 0.6),
                                 fontSize: 13,
                               ),
                         ),
@@ -229,20 +229,20 @@ class _ConnectPageState extends State<ConnectPage> {
                           ],
                           style: Theme.of(context).textTheme.displayMedium?.copyWith(
                                 fontSize: 32,
-                                color: NgungTuTheme.aqua,
+                                color: LenMenTheme.aqua,
                                 letterSpacing: 2,
                               ),
                           decoration: InputDecoration(
                             hintText: 'Ví dụ ${AppConfig.defaultChipId}',
                             hintStyle: TextStyle(
-                              color: NgungTuTheme.aqua.withValues(alpha: 0.28),
+                              color: LenMenTheme.aqua.withValues(alpha: 0.28),
                               fontSize: 22,
                               fontWeight: FontWeight.w700,
                               letterSpacing: 0.5,
                             ),
                             prefixIcon: const Padding(
                               padding: EdgeInsets.only(left: 8),
-                              child: Icon(Icons.memory_rounded, color: NgungTuTheme.ice, size: 28),
+                              child: Icon(Icons.memory_rounded, color: LenMenTheme.ice, size: 28),
                             ),
                             filled: true,
                             fillColor: Colors.white.withValues(alpha: 0.05),
@@ -253,7 +253,7 @@ class _ConnectPageState extends State<ConnectPage> {
                             ),
                             focusedBorder: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(18),
-                              borderSide: const BorderSide(color: NgungTuTheme.aqua, width: 1.5),
+                              borderSide: const BorderSide(color: LenMenTheme.aqua, width: 1.5),
                             ),
                           ),
                           onChanged: (_) => setState(() {}),
@@ -283,7 +283,7 @@ class _ConnectPageState extends State<ConnectPage> {
                       key: ValueKey(_friendlyHint(c, chip)),
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontSize: 14,
-                            color: NgungTuTheme.soft.withValues(alpha: 0.78),
+                            color: LenMenTheme.soft.withValues(alpha: 0.78),
                             height: 1.4,
                           ),
                     ),
@@ -291,7 +291,7 @@ class _ConnectPageState extends State<ConnectPage> {
                   if (waiting) ...[
                     const SizedBox(height: 16),
                     const LinearProgressIndicator(
-                      color: NgungTuTheme.aqua,
+                      color: LenMenTheme.aqua,
                       backgroundColor: Color(0x332EC4B6),
                       minHeight: 3,
                       borderRadius: BorderRadius.all(Radius.circular(99)),
@@ -304,9 +304,9 @@ class _ConnectPageState extends State<ConnectPage> {
                     child: FilledButton(
                       onPressed: c.connecting ? null : _connect,
                       style: FilledButton.styleFrom(
-                        backgroundColor: NgungTuTheme.aqua,
-                        foregroundColor: NgungTuTheme.deep,
-                        disabledBackgroundColor: NgungTuTheme.aqua.withValues(alpha: 0.4),
+                        backgroundColor: LenMenTheme.aqua,
+                        foregroundColor: LenMenTheme.deep,
+                        disabledBackgroundColor: LenMenTheme.aqua.withValues(alpha: 0.4),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
                       child: c.connecting
@@ -315,7 +315,7 @@ class _ConnectPageState extends State<ConnectPage> {
                               height: 22,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.2,
-                                color: NgungTuTheme.deep,
+                                color: LenMenTheme.deep,
                               ),
                             )
                           : Text(
@@ -331,7 +331,7 @@ class _ConnectPageState extends State<ConnectPage> {
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                             fontSize: 12,
-                            color: NgungTuTheme.soft.withValues(alpha: 0.45),
+                            color: LenMenTheme.soft.withValues(alpha: 0.45),
                           ),
                     ),
                   ],
@@ -379,11 +379,11 @@ class _ChipSuggestion extends StatelessWidget {
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
             color: selected
-                ? NgungTuTheme.aqua.withValues(alpha: 0.18)
+                ? LenMenTheme.aqua.withValues(alpha: 0.18)
                 : Colors.white.withValues(alpha: 0.04),
             border: Border.all(
               color: selected
-                  ? NgungTuTheme.aqua.withValues(alpha: 0.55)
+                  ? LenMenTheme.aqua.withValues(alpha: 0.55)
                   : Colors.white.withValues(alpha: 0.1),
             ),
           ),
@@ -393,13 +393,13 @@ class _ChipSuggestion extends StatelessWidget {
               Icon(
                 selected ? Icons.check_rounded : Icons.devices_rounded,
                 size: 16,
-                color: selected ? NgungTuTheme.aqua : NgungTuTheme.soft.withValues(alpha: 0.55),
+                color: selected ? LenMenTheme.aqua : LenMenTheme.soft.withValues(alpha: 0.55),
               ),
               const SizedBox(width: 8),
               Text(
                 'Máy $label',
                 style: TextStyle(
-                  color: selected ? NgungTuTheme.soft : NgungTuTheme.soft.withValues(alpha: 0.75),
+                  color: selected ? LenMenTheme.soft : LenMenTheme.soft.withValues(alpha: 0.75),
                   fontWeight: FontWeight.w700,
                   fontSize: 13,
                 ),

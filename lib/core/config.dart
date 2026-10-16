@@ -1,11 +1,14 @@
-/// Cấu hình MQTT + API (cùng backend AloT / MongoDB)
+/// Cấu hình MQTT LenMen (chip 888)
 class AppConfig {
   static const String apiBaseUrl = 'https://duynguyen.io.vn/api';
   static const String brokerUrl = 'wss://mqtt.duynguyen.io.vn/mqtt';
-  static const String defaultChipId = '789';
-  static const String deviceName = 'Máy Ngưng Tụ STEM';
+  static const String defaultChipId = '888';
+  static const String deviceName = 'LenMen ESP32';
 
-  /// Chip đang gắn — người dùng nhập ở màn Connect (mặc định 789).
+  /// AUTO: bật đèn khi T < 26°C, tắt khi T >= 32°C
+  static const double tempOnC = 26.0;
+  static const double tempOffC = 32.0;
+
   static String chipId = defaultChipId;
 
   static void setChipId(String id) {
@@ -16,27 +19,19 @@ class AppConfig {
   static String get topicOnline => 'tele/$chipId/status';
   static String get topicTemp => 'tele/${chipId}_temp_livingroom/status';
   static String get topicHumi => 'tele/${chipId}_humi_living_room/status';
-  static String get topicFan => 'tele/${chipId}_fan_livingroom/status';
-  static String get topicDew => 'tele/${chipId}_dew_point/status';
-  static String get topicCold => 'tele/${chipId}_cold_plate/status';
-  static String get topicSetpoint => 'tele/${chipId}_setpoint/status';
-  static String get topicTec => 'tele/${chipId}_tec/status';
-  static String get topicStatus => 'tele/${chipId}_status/status';
-  static String get topicPower => 'tele/${chipId}_power/status';
+  static String get topicPh => 'tele/${chipId}_ph_ferment/status';
+  static String get topicLed => 'tele/${chipId}_led1/status';
+  static String get topicMode => 'tele/${chipId}_fan_livingroom/status';
 
-  static String get cmndPower => 'cmnd/${chipId}_power/POWER';
-  static String get cmndFan => 'cmnd/${chipId}_fan_livingroom/POWER';
+  static String get cmndLed => 'cmnd/${chipId}_led1/POWER';
+  static String get cmndMode => 'cmnd/${chipId}_fan_livingroom/POWER';
 
   static List<String> get subscribeTopics => [
         topicOnline,
         topicTemp,
         topicHumi,
-        topicFan,
-        topicDew,
-        topicCold,
-        topicSetpoint,
-        topicTec,
-        topicStatus,
-        topicPower,
+        topicPh,
+        topicLed,
+        topicMode,
       ];
 }

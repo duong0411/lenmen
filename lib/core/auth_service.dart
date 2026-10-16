@@ -37,17 +37,17 @@ class AuthService {
 
   Future<String?> loadSavedChipId() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getString('ngungtu_chip_id');
+    return prefs.getString('lenmen_chip_id');
   }
 
   Future<void> saveChipId(String chipId) async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('ngungtu_chip_id', chipId.trim());
+    await prefs.setString('lenmen_chip_id', chipId.trim());
   }
 
   Future<void> clearChipId() async {
     final prefs = await SharedPreferences.getInstance();
-    await prefs.remove('ngungtu_chip_id');
+    await prefs.remove('lenmen_chip_id');
   }
 
   Future<UserModel> login(String email, String password) async {

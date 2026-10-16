@@ -41,9 +41,8 @@ class MqttService {
     final host = uri.host.isNotEmpty ? uri.host : 'mqtt.duynguyen.io.vn';
     final port = uri.port != 0 ? uri.port : 443;
     final path = uri.path.isNotEmpty ? uri.path : '/mqtt';
-    clientId = 'ngungtu_${DateTime.now().millisecondsSinceEpoch}';
+    clientId = 'lenmen_${DateTime.now().millisecondsSinceEpoch}';
 
-    // Giống app SmartHome đang chạy thật — KHÔNG set secure=true với WSS
     final wsUrl = '$scheme://$host$path';
     if (kDebugMode) print('MQTT: connecting $wsUrl');
 
@@ -61,23 +60,18 @@ class MqttService {
     client.onConnected = () {
       _isConnected = true;
       _subscribeAll();
-      if (kDebugMode) print('MQTT: connected $clientId');
     };
-    client.onDisconnected = () {
-      _isConnected = false;
-      if (kDebugMode) print('MQTT: disconnected');
-    };
+    client.onDisconnected = () => _isConnected = false;
     client.onAutoReconnected = () {
       _isConnected = true;
       _listen();
       _subscribeAll();
-      if (kDebugMode) print('MQTT: auto-reconnected');
     };
 
     client.connectionMessage = MqttConnectMessage()
         .withClientIdentifier(clientId)
         .startClean()
-        .withWillTopic('tele/ngungtu_app/status')
+        .withWillTopic('tele/lenmen_app/status')
         .withWillMessage('offline')
         .withWillQos(MqttQos.atLeastOnce);
 
@@ -103,28 +97,21 @@ class MqttService {
 
     _listen();
     _subscribeAll();
-    // Báo app online (không retain)
-    publish('tele/ngungtu_app/status', 'online');
+    publish('tele/lenmen_app/status', 'online');
     return true;
   }
 
   void _subscribeAll() {
     final client = _client;
     if (client == null || !isConnected) return;
-
-    // Wildcard + topic theo chip đang chọn (AppConfig.chipId).
     final topics = <String>{
       'tele/+/status',
       ...AppConfig.subscribeTopics,
     };
-
     for (final topic in topics) {
       try {
         client.subscribe(topic, MqttQos.atLeastOnce);
-        if (kDebugMode) print('MQTT SUB $topic');
-      } catch (e) {
-        if (kDebugMode) print('Subscribe error $topic: $e');
-      }
+      } catch (_) {}
     }
   }
 
@@ -134,7 +121,6 @@ class MqttService {
     if (updates == null) return;
 
     _updatesSub = updates.listen((events) {
-      if (events.isEmpty) return;
       for (final event in events) {
         final rec = event.payload as MqttPublishMessage;
         final payload =
@@ -153,7 +139,6 @@ class MqttService {
           value = payload.trim();
         }
 
-        if (kDebugMode) print('MQTT RX [$topic] $payload');
         if (!_messageController.isClosed) {
           _messageController.add({
             'topic': topic,
@@ -171,11 +156,11 @@ class MqttService {
     _client!.publishMessage(topic, MqttQos.atLeastOnce, builder.payload!);
   }
 
-  void setPower(bool on) {
-    final cmd = on ? 'ON' : 'OFF';
-    publish(AppConfig.cmndPower, cmd);
-    publish(AppConfig.cmndFan, cmd);
-  }
+  void setLamp(bool on) => publish(AppConfig.cmndLed, on ? 'ON' : 'OFF');
+
+  /// ON = AUTO, OFF = MANUAL
+  void setAutoMode(bool auto) =>
+      publish(AppConfig.cmndMode, auto ? 'ON' : 'OFF');
 
   Future<void> _safeDisconnect() async {
     _updatesSub?.cancel();

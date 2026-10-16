@@ -16,7 +16,7 @@ void showAppSnack(
         children: [
           Icon(
             success ? Icons.check_circle_rounded : Icons.info_outline_rounded,
-            color: success ? NgungTuTheme.aqua : NgungTuTheme.ice,
+            color: success ? LenMenTheme.aqua : LenMenTheme.ice,
             size: 22,
           ),
           const SizedBox(width: 12),
@@ -24,7 +24,7 @@ void showAppSnack(
             child: Text(
               message,
               style: const TextStyle(
-                color: NgungTuTheme.soft,
+                color: LenMenTheme.soft,
                 fontWeight: FontWeight.w700,
                 fontSize: 14,
                 height: 1.35,
@@ -40,7 +40,7 @@ void showAppSnack(
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(
-          color: (success ? NgungTuTheme.aqua : NgungTuTheme.ice).withValues(alpha: 0.35),
+          color: (success ? LenMenTheme.aqua : LenMenTheme.ice).withValues(alpha: 0.35),
         ),
       ),
       duration: Duration(milliseconds: success ? 2600 : 3600),
@@ -64,7 +64,7 @@ Future<void> showSuccessDialog(
         if (nav.canPop()) nav.pop();
       });
       return Dialog(
-        backgroundColor: NgungTuTheme.panel,
+        backgroundColor: LenMenTheme.panel,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(24, 28, 24, 24),
@@ -76,17 +76,17 @@ Future<void> showSuccessDialog(
                 height: 64,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  color: NgungTuTheme.aqua.withValues(alpha: 0.16),
-                  border: Border.all(color: NgungTuTheme.aqua.withValues(alpha: 0.4)),
+                  color: LenMenTheme.aqua.withValues(alpha: 0.16),
+                  border: Border.all(color: LenMenTheme.aqua.withValues(alpha: 0.4)),
                 ),
-                child: const Icon(Icons.check_rounded, color: NgungTuTheme.aqua, size: 34),
+                child: const Icon(Icons.check_rounded, color: LenMenTheme.aqua, size: 34),
               ),
               const SizedBox(height: 18),
               Text(
                 title,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  color: NgungTuTheme.soft,
+                  color: LenMenTheme.soft,
                   fontWeight: FontWeight.w800,
                   fontSize: 20,
                 ),
@@ -97,7 +97,7 @@ Future<void> showSuccessDialog(
                   message,
                   textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: NgungTuTheme.soft.withValues(alpha: 0.75),
+                    color: LenMenTheme.soft.withValues(alpha: 0.75),
                     height: 1.4,
                     fontSize: 14,
                   ),

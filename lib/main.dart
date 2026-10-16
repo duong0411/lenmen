@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 
 import 'core/auth_provider.dart';
-import 'core/condenser_provider.dart';
+import 'core/lenmen_provider.dart';
 import 'ui/connect_page.dart';
 import 'ui/home_page.dart';
 import 'ui/login_page.dart';
@@ -17,29 +17,23 @@ void main() {
       statusBarIconBrightness: Brightness.light,
     ),
   );
-  runApp(const NgungTuApp());
+  runApp(const LenMenApp());
 }
 
-class NgungTuApp extends StatefulWidget {
-  const NgungTuApp({super.key});
+class LenMenApp extends StatefulWidget {
+  const LenMenApp({super.key});
 
   @override
-  State<NgungTuApp> createState() => _NgungTuAppState();
+  State<LenMenApp> createState() => _LenMenAppState();
 }
 
-class _NgungTuAppState extends State<NgungTuApp> {
+class _LenMenAppState extends State<LenMenApp> {
   late final AuthProvider _auth = AuthProvider()..bootstrap();
-  late final CondenserProvider _condenser = CondenserProvider();
-
-  @override
-  void initState() {
-    super.initState();
-    _condenser.onTelemetry = (state) => _auth.syncTelemetry(state);
-  }
+  late final LenMenProvider _device = LenMenProvider();
 
   @override
   void dispose() {
-    _condenser.dispose();
+    _device.dispose();
     _auth.dispose();
     super.dispose();
   }
@@ -49,48 +43,36 @@ class _NgungTuAppState extends State<NgungTuApp> {
     return MultiProvider(
       providers: [
         ChangeNotifierProvider.value(value: _auth),
-        ChangeNotifierProvider.value(value: _condenser),
+        ChangeNotifierProvider.value(value: _device),
       ],
       child: MaterialApp(
-        title: 'Ngưng Tụ STEM',
+        title: 'LenMen',
         debugShowCheckedModeBanner: false,
-        theme: NgungTuTheme.dark(),
+        theme: LenMenTheme.dark(),
         home: const _AuthGate(),
       ),
     );
   }
 }
 
-class _AuthGate extends StatefulWidget {
+class _AuthGate extends StatelessWidget {
   const _AuthGate();
 
-  @override
-  State<_AuthGate> createState() => _AuthGateState();
-}
-
-class _AuthGateState extends State<_AuthGate> {
   @override
   Widget build(BuildContext context) {
     final auth = context.watch<AuthProvider>();
 
     if (auth.booting) {
       return const Scaffold(
-        backgroundColor: Color(0xFF071820),
-        body: Center(child: CircularProgressIndicator(color: Color(0xFF2EC4B6))),
+        backgroundColor: LenMenTheme.deep,
+        body: Center(child: CircularProgressIndicator(color: LenMenTheme.aqua)),
       );
     }
 
-    if (!auth.isLoggedIn) {
-      return const LoginPage();
-    }
+    if (!auth.isLoggedIn) return const LoginPage();
 
-    final condenser = context.watch<CondenserProvider>();
-
-    // Bắt buộc nhập Chip ID + xác thực trước khi xem cảm biến / biểu đồ
-    if (!condenser.canEnterSystem) {
-      return const ConnectPage();
-    }
-
+    final device = context.watch<LenMenProvider>();
+    if (!device.canEnterSystem) return const ConnectPage();
     return const HomePage();
   }
 }

@@ -81,7 +81,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF062029), NgungTuTheme.deep, Color(0xFF0A1C22)],
+            colors: [Color(0xFF062029), LenMenTheme.deep, Color(0xFF0A1C22)],
           ),
         ),
         child: SafeArea(
@@ -93,7 +93,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                   children: [
                     IconButton(
                       onPressed: () => Navigator.pop(context),
-                      icon: const Icon(Icons.arrow_back_rounded, color: NgungTuTheme.soft),
+                      icon: const Icon(Icons.arrow_back_rounded, color: LenMenTheme.soft),
                     ),
                     Text('Quên mật khẩu', style: Theme.of(context).textTheme.titleLarge),
                   ],
@@ -111,7 +111,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                     Text(
                       'Nhập email đã đăng ký và mật khẩu mới để khôi phục truy cập.',
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                            color: NgungTuTheme.soft.withValues(alpha: 0.7),
+                            color: LenMenTheme.soft.withValues(alpha: 0.7),
                             height: 1.4,
                           ),
                     ),
@@ -122,12 +122,12 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         margin: const EdgeInsets.only(bottom: 20),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(18),
-                          color: NgungTuTheme.aqua.withValues(alpha: 0.12),
-                          border: Border.all(color: NgungTuTheme.aqua.withValues(alpha: 0.35)),
+                          color: LenMenTheme.aqua.withValues(alpha: 0.12),
+                          border: Border.all(color: LenMenTheme.aqua.withValues(alpha: 0.35)),
                         ),
                         child: const Row(
                           children: [
-                            Icon(Icons.check_circle_rounded, color: NgungTuTheme.aqua),
+                            Icon(Icons.check_circle_rounded, color: LenMenTheme.aqua),
                             SizedBox(width: 12),
                             Expanded(
                               child: Text(
@@ -154,7 +154,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                         onPressed: () => setState(() => _obscure = !_obscure),
                         icon: Icon(
                           _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                          color: NgungTuTheme.soft.withValues(alpha: 0.55),
+                          color: LenMenTheme.soft.withValues(alpha: 0.55),
                         ),
                       ),
                     ),
@@ -171,9 +171,9 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                       child: FilledButton(
                         onPressed: auth.busy || _done ? null : _submit,
                         style: FilledButton.styleFrom(
-                          backgroundColor: NgungTuTheme.aqua,
-                          foregroundColor: NgungTuTheme.deep,
-                          disabledBackgroundColor: NgungTuTheme.aqua.withValues(alpha: 0.35),
+                          backgroundColor: LenMenTheme.aqua,
+                          foregroundColor: LenMenTheme.deep,
+                          disabledBackgroundColor: LenMenTheme.aqua.withValues(alpha: 0.35),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                         ),
                         child: auth.busy
@@ -182,7 +182,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
                                 height: 22,
                                 child: CircularProgressIndicator(
                                   strokeWidth: 2.2,
-                                  color: NgungTuTheme.deep,
+                                  color: LenMenTheme.deep,
                                 ),
                               )
                             : Text(
@@ -213,11 +213,11 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboard,
-      style: const TextStyle(color: NgungTuTheme.soft, fontSize: 16),
+      style: const TextStyle(color: LenMenTheme.soft, fontSize: 16),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: NgungTuTheme.soft.withValues(alpha: 0.55)),
-        prefixIcon: Icon(icon, color: NgungTuTheme.aqua.withValues(alpha: 0.9)),
+        labelStyle: TextStyle(color: LenMenTheme.soft.withValues(alpha: 0.55)),
+        prefixIcon: Icon(icon, color: LenMenTheme.aqua.withValues(alpha: 0.9)),
         suffixIcon: suffix,
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.06),
@@ -228,7 +228,7 @@ class _ForgotPasswordPageState extends State<ForgotPasswordPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: NgungTuTheme.aqua, width: 1.4),
+          borderSide: const BorderSide(color: LenMenTheme.aqua, width: 1.4),
         ),
       ),
     );

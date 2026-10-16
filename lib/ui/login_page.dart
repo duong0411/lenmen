@@ -66,7 +66,7 @@ class _LoginPageState extends State<LoginPage> {
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF062029), NgungTuTheme.deep, Color(0xFF0A1C22)],
+            colors: [Color(0xFF062029), LenMenTheme.deep, Color(0xFF0A1C22)],
           ),
         ),
         child: Stack(
@@ -74,7 +74,7 @@ class _LoginPageState extends State<LoginPage> {
             Positioned(
               top: -80,
               right: -60,
-              child: _blob(220, NgungTuTheme.aqua.withValues(alpha: 0.12))
+              child: _blob(220, LenMenTheme.aqua.withValues(alpha: 0.12))
                   .animate(onPlay: (c) => c.repeat(reverse: true))
                   .scale(
                     begin: const Offset(0.95, 0.95),
@@ -85,14 +85,14 @@ class _LoginPageState extends State<LoginPage> {
             Positioned(
               bottom: 80,
               left: -40,
-              child: _blob(180, NgungTuTheme.ice.withValues(alpha: 0.08)),
+              child: _blob(180, LenMenTheme.ice.withValues(alpha: 0.08)),
             ),
             SafeArea(
               child: ListView(
                 padding: EdgeInsets.fromLTRB(28, h * 0.07, 28, 28),
                 children: [
                   Text(
-                    'NGƯNG TỤ',
+                    'LENMEN',
                     style: Theme.of(context).textTheme.displayMedium?.copyWith(
                           fontSize: 52,
                           height: 0.95,
@@ -103,7 +103,7 @@ class _LoginPageState extends State<LoginPage> {
                   Text(
                     'Biến hơi nước trong không khí\nthành nguồn nước sạch.',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                          color: NgungTuTheme.ice.withValues(alpha: 0.88),
+                          color: LenMenTheme.ice.withValues(alpha: 0.88),
                           height: 1.45,
                           fontSize: 17,
                         ),
@@ -125,7 +125,7 @@ class _LoginPageState extends State<LoginPage> {
                       onPressed: () => setState(() => _obscure = !_obscure),
                       icon: Icon(
                         _obscure ? Icons.visibility_outlined : Icons.visibility_off_outlined,
-                        color: NgungTuTheme.soft.withValues(alpha: 0.55),
+                        color: LenMenTheme.soft.withValues(alpha: 0.55),
                       ),
                     ),
                   ),
@@ -149,7 +149,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text(
                         'Quên mật khẩu?',
                         style: TextStyle(
-                          color: NgungTuTheme.ice.withValues(alpha: 0.9),
+                          color: LenMenTheme.ice.withValues(alpha: 0.9),
                           fontWeight: FontWeight.w700,
                           fontSize: 13,
                         ),
@@ -162,8 +162,8 @@ class _LoginPageState extends State<LoginPage> {
                     child: FilledButton(
                       onPressed: auth.busy ? null : _submit,
                       style: FilledButton.styleFrom(
-                        backgroundColor: NgungTuTheme.aqua,
-                        foregroundColor: NgungTuTheme.deep,
+                        backgroundColor: LenMenTheme.aqua,
+                        foregroundColor: LenMenTheme.deep,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
                       ),
                       child: auth.busy
@@ -172,7 +172,7 @@ class _LoginPageState extends State<LoginPage> {
                               height: 22,
                               child: CircularProgressIndicator(
                                 strokeWidth: 2.2,
-                                color: NgungTuTheme.deep,
+                                color: LenMenTheme.deep,
                               ),
                             )
                           : const Text(
@@ -192,7 +192,7 @@ class _LoginPageState extends State<LoginPage> {
                       child: Text.rich(
                         TextSpan(
                           style: TextStyle(
-                            color: NgungTuTheme.soft.withValues(alpha: 0.75),
+                            color: LenMenTheme.soft.withValues(alpha: 0.75),
                             fontSize: 14,
                           ),
                           children: const [
@@ -200,7 +200,7 @@ class _LoginPageState extends State<LoginPage> {
                             TextSpan(
                               text: 'Đăng ký',
                               style: TextStyle(
-                                color: NgungTuTheme.ice,
+                                color: LenMenTheme.ice,
                                 fontWeight: FontWeight.w700,
                               ),
                             ),
@@ -241,11 +241,11 @@ class _LoginPageState extends State<LoginPage> {
       controller: controller,
       obscureText: obscure,
       keyboardType: keyboard,
-      style: const TextStyle(color: NgungTuTheme.soft, fontSize: 16),
+      style: const TextStyle(color: LenMenTheme.soft, fontSize: 16),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: TextStyle(color: NgungTuTheme.soft.withValues(alpha: 0.55)),
-        prefixIcon: Icon(icon, color: NgungTuTheme.aqua.withValues(alpha: 0.9)),
+        labelStyle: TextStyle(color: LenMenTheme.soft.withValues(alpha: 0.55)),
+        prefixIcon: Icon(icon, color: LenMenTheme.aqua.withValues(alpha: 0.9)),
         suffixIcon: suffix,
         filled: true,
         fillColor: Colors.white.withValues(alpha: 0.06),
@@ -256,7 +256,7 @@ class _LoginPageState extends State<LoginPage> {
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(18),
-          borderSide: const BorderSide(color: NgungTuTheme.aqua, width: 1.4),
+          borderSide: const BorderSide(color: LenMenTheme.aqua, width: 1.4),
         ),
       ),
     );

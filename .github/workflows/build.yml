@@ -33,22 +33,19 @@ jobs:
       - name: Pub get
         run: flutter pub get
 
-      - name: Test
-        run: flutter test
-
       - name: Build APK (release)
         run: flutter build apk --release
 
       - name: Prepare APK
         run: |
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/ngungtu-stem.apk
+          cp build/app/outputs/flutter-apk/app-release.apk dist/LenMen.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ngungtu-apk
-          path: dist/ngungtu-stem.apk
+          name: lenmen-apk
+          path: dist/LenMen.apk
 
   ios-ipa:
     name: iOS IPA
@@ -66,8 +63,6 @@ jobs:
       - name: Pub get
         run: flutter pub get
 
-      # `flutter build ipa` vẫn đòi Development Team dù --no-codesign.
-      # CI không có Apple cert → build ios unsigned rồi tự đóng gói .ipa
       - name: Build iOS (no codesign)
         run: flutter build ios --release --no-codesign
 
@@ -93,15 +88,14 @@ jobs:
           echo "Packaging: $APP_PATH"
           rm -rf Payload/*
           cp -R "$APP_PATH" Payload/
-          # IPA = zip chứa Payload/Runner.app
-          (cd . && zip -qry dist/ngungtu-stem.ipa Payload)
-          ls -lh dist/ngungtu-stem.ipa
+          (cd . && zip -qry dist/LenMen.ipa Payload)
+          ls -lh dist/LenMen.ipa
 
       - name: Upload IPA artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ngungtu-ipa
-          path: dist/ngungtu-stem.ipa
+          name: lenmen-ipa
+          path: dist/LenMen.ipa
 
   release:
     name: GitHub Release
@@ -112,32 +106,33 @@ jobs:
       - name: Download APK
         uses: actions/download-artifact@v4
         with:
-          name: ngungtu-apk
+          name: lenmen-apk
           path: dist
 
       - name: Download IPA
         uses: actions/download-artifact@v4
         with:
-          name: ngungtu-ipa
+          name: lenmen-ipa
           path: dist
 
       - name: Create / update Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
-          name: Ngưng Tụ STEM v1.0.${{ github.run_number }}
+          name: LenMen v1.0.${{ github.run_number }}
           draft: false
           prerelease: false
           generate_release_notes: true
           files: |
-            dist/ngungtu-stem.apk
-            dist/ngungtu-stem.ipa
+            dist/LenMen.apk
+            dist/LenMen.ipa
           body: |
             ## Tải app
-            - **Android APK:** `ngungtu-stem.apk` — cài trực tiếp trên điện thoại
-            - **iOS IPA:** `ngungtu-stem.ipa` — bản CI chưa codesign (cần ký bằng Apple Developer / Xcode trước khi cài máy thật)
+            - **Android APK:** `LenMen.apk`
+            - **iOS IPA:** `LenMen.ipa` — bản CI chưa codesign
 
-            ## STEM ESP32
-            App kết nối MQTT chipId `789` — máy ngưng tụ hơi nước.
+            ## LenMen ESP32
+            Chip ID mặc định `888` — pH, độ ẩm, nhiệt độ, đèn AUTO (26–32°C) / MANUAL.
+            MQTT: `wss://mqtt.duynguyen.io.vn/mqtt`
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,35 +1,30 @@
-# Ngưng Tụ STEM
+# LenMen
 
-App Flutter riêng cho dự án **máy ngưng tụ hơi nước ESP32** (STEM).
+App Flutter giám sát **pH · độ ẩm · nhiệt độ · đèn** ESP32 (chip `888`).
 
-- Đăng nhập / đăng ký database giống AloT (`https://duynguyen.io.vn/api` → MongoDB)
-- Sau login tự gắn thiết bị **chip ID `789`**
-- MQTT realtime qua `wss://mqtt.duynguyen.io.vn/mqtt`
-- Hiển thị: nhiệt độ KK, độ ẩm, điểm sương, mặt lạnh, mục tiêu, % sò, trạng thái
-- Có trang giải thích nguyên lý sò Peltier
-- Nút Bật/Tắt hệ thống qua MQTT
-
-## Chạy local
+## Chạy
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-## GitHub Actions
+## MQTT
 
-Push lên `main` sẽ tự:
+- Broker: `wss://mqtt.duynguyen.io.vn/mqtt`
+- Chip mặc định: `888`
 
-1. Build **Android APK** → `ngungtu-stem.apk`
-2. Build **iOS IPA** → `ngungtu-stem.ipa`
-3. Tạo **GitHub Release** và đính kèm 2 file trên
+## AUTO / MANUAL
 
-Tải tại tab **Releases** của repo.
+| Chế độ | Hành vi |
+|--------|---------|
+| **AUTO** | T &lt; 26°C → bật đèn; T ≥ 32°C → tắt; 26–32°C giữ nguyên |
+| **MANUAL** | Bật/tắt đèn từ app |
 
-> IPA trên CI build bằng `flutter build ios --no-codesign` rồi đóng gói thủ công (không cần Apple Team trên GitHub Actions). Cài iPhone thật vẫn cần ký bằng Xcode / Apple Developer.
+## Firmware
 
-## Kết nối ESP32
+`firmware/LenMen_ESP32/` — OLED 1.3" **SH1106**, SDA=21, SCL=22.
 
-1. Nạp firmware ngưng tụ (chipId `789`)
-2. Cấu hình WiFi qua AP `NgungTu` → `http://192.168.4.1`
-3. Mở app — khi MQTT + ESP online sẽ thấy số realtime
+## Build CI
+
+Push `main` → GitHub Actions build **APK + IPA** và tạo Release.
