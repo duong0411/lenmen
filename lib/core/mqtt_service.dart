@@ -158,9 +158,13 @@ class MqttService {
 
   void setLamp(bool on) => publish(AppConfig.cmndLed, on ? 'ON' : 'OFF');
 
-  /// ON = AUTO, OFF = MANUAL
   void setAutoMode(bool auto) =>
       publish(AppConfig.cmndMode, auto ? 'ON' : 'OFF');
+
+  void setHeatRange(double minC, double maxC) {
+    publish(AppConfig.cmndHeatMin, minC.toStringAsFixed(1));
+    publish(AppConfig.cmndHeatMax, maxC.toStringAsFixed(1));
+  }
 
   Future<void> _safeDisconnect() async {
     _updatesSub?.cancel();

@@ -158,7 +158,7 @@ class _ConnectPageState extends State<ConnectPage> {
                   ).animate().fadeIn(duration: 400.ms).slideY(begin: 0.08),
                   const SizedBox(height: 10),
                   Text(
-                    'Nhập tên chip trên máy để theo dõi cảm biến và biểu đồ.',
+                    'Nhập Chip ID máy LenMen để theo dõi lên men, đèn sưởi và biểu đồ.',
                     style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                           color: LenMenTheme.ice.withValues(alpha: 0.9),
                           height: 1.45,

@@ -1,13 +1,13 @@
-/// Cấu hình MQTT LenMen (chip 888)
+/// Cấu hình MQTT LenMen (chip 888) — đèn sưởi lên men
 class AppConfig {
   static const String apiBaseUrl = 'https://duynguyen.io.vn/api';
   static const String brokerUrl = 'wss://mqtt.duynguyen.io.vn/mqtt';
   static const String defaultChipId = '888';
-  static const String deviceName = 'LenMen ESP32';
+  static const String deviceName = 'LenMen — Lên men';
 
-  /// AUTO: bật đèn khi T < 26°C, tắt khi T >= 32°C
-  static const double tempOnC = 26.0;
-  static const double tempOffC = 32.0;
+  /// Mặc định nếu chưa nhận từ ESP
+  static const double defaultHeatMin = 26.0;
+  static const double defaultHeatMax = 32.0;
 
   static String chipId = defaultChipId;
 
@@ -22,9 +22,13 @@ class AppConfig {
   static String get topicPh => 'tele/${chipId}_ph_ferment/status';
   static String get topicLed => 'tele/${chipId}_led1/status';
   static String get topicMode => 'tele/${chipId}_fan_livingroom/status';
+  static String get topicHeatMin => 'tele/${chipId}_heat_min/status';
+  static String get topicHeatMax => 'tele/${chipId}_heat_max/status';
 
   static String get cmndLed => 'cmnd/${chipId}_led1/POWER';
   static String get cmndMode => 'cmnd/${chipId}_fan_livingroom/POWER';
+  static String get cmndHeatMin => 'cmnd/${chipId}_heat_min/VALUE';
+  static String get cmndHeatMax => 'cmnd/${chipId}_heat_max/VALUE';
 
   static List<String> get subscribeTopics => [
         topicOnline,
@@ -33,5 +37,7 @@ class AppConfig {
         topicPh,
         topicLed,
         topicMode,
+        topicHeatMin,
+        topicHeatMax,
       ];
 }

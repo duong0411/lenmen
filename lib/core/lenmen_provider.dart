@@ -5,11 +5,26 @@ import 'package:flutter/foundation.dart';
 import 'config.dart';
 import 'mqtt_service.dart';
 
+class TelemetryPoint {
+  TelemetryPoint({
+    required this.at,
+    this.temperature,
+    this.humidity,
+  });
+
+  final DateTime at;
+  final double? temperature;
+  final double? humidity;
+}
+
 class LenMenProvider extends ChangeNotifier {
   LenMenProvider({MqttService? mqtt}) : _mqtt = mqtt ?? MqttService();
 
   final MqttService _mqtt;
   StreamSubscription? _sub;
+
+  static const int maxHistory = 90;
+  static const Duration _historyInterval = Duration(milliseconds: 800);
 
   bool connecting = false;
   bool online = false;
@@ -24,7 +39,13 @@ class LenMenProvider extends ChangeNotifier {
   double? ph;
   bool lampOn = false;
   bool autoMode = true;
+
+  /// Ngưỡng sưởi (chỉnh từ app → ESP)
+  double heatMin = AppConfig.defaultHeatMin;
+  double heatMax = AppConfig.defaultHeatMax;
+
   String status = 'Chưa kết nối';
+  final List<TelemetryPoint> history = [];
 
   bool get mqttConnected => _mqtt.isConnected;
   bool get hasTelemetry =>
@@ -44,7 +65,7 @@ class LenMenProvider extends ChangeNotifier {
       linkedChipId = '';
       online = false;
     }
-    status = 'Đang kết nối chip ${AppConfig.chipId}...';
+    status = 'Đang kết nối LenMen ${AppConfig.chipId}...';
     notifyListeners();
 
     _sub ??= _mqtt.messages.listen(_onMessage);
@@ -56,7 +77,7 @@ class LenMenProvider extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    status = 'MQTT OK — chờ chip ${AppConfig.chipId}...';
+    status = 'MQTT OK — chờ cảm biến lên men...';
     notifyListeners();
   }
 
@@ -78,8 +99,11 @@ class LenMenProvider extends ChangeNotifier {
     ph = null;
     lampOn = false;
     autoMode = true;
+    heatMin = AppConfig.defaultHeatMin;
+    heatMax = AppConfig.defaultHeatMax;
+    history.clear();
     lastUpdate = null;
-    status = 'Đang kết nối chip ${AppConfig.chipId}...';
+    status = 'Đang kết nối LenMen ${AppConfig.chipId}...';
     notifyListeners();
 
     await start(force: true);
@@ -94,6 +118,7 @@ class LenMenProvider extends ChangeNotifier {
     temperature = null;
     humidity = null;
     ph = null;
+    history.clear();
     status = 'Đã ngắt — nhập Chip ID để kết nối lại';
     notifyListeners();
   }
@@ -113,36 +138,72 @@ class LenMenProvider extends ChangeNotifier {
     final value = data['value'];
     if (!chipBound || !_isOurChipTopic(topic)) return;
 
+    var sensors = false;
+
     if (topic == AppConfig.topicOnline) {
       online = value.toString().toLowerCase() == 'online';
       if (online) {
         _markChipVerified();
-        status = 'Chip ${AppConfig.chipId} online';
+        status = 'LenMen ${AppConfig.chipId} online';
       } else {
-        status = 'Chip ${AppConfig.chipId} offline';
+        status = 'LenMen ${AppConfig.chipId} offline';
       }
     } else if (topic == AppConfig.topicTemp) {
       temperature = _asDouble(value);
+      sensors = true;
       _markChipVerified();
     } else if (topic == AppConfig.topicHumi) {
       humidity = _asDouble(value);
+      sensors = true;
       _markChipVerified();
     } else if (topic == AppConfig.topicPh) {
       ph = _asDouble(value);
+      sensors = true;
       _markChipVerified();
     } else if (topic == AppConfig.topicLed) {
       lampOn = _asOn(value);
       _markChipVerified();
     } else if (topic == AppConfig.topicMode) {
-      // ON = AUTO, OFF = MANUAL
       autoMode = _asOn(value);
+      _markChipVerified();
+    } else if (topic == AppConfig.topicHeatMin) {
+      final v = _asDouble(value);
+      if (v != null) heatMin = v;
+      _markChipVerified();
+    } else if (topic == AppConfig.topicHeatMax) {
+      final v = _asDouble(value);
+      if (v != null) heatMax = v;
       _markChipVerified();
     } else {
       return;
     }
 
     lastUpdate = DateTime.now();
+    if (sensors && hasTelemetry) _pushHistory();
     notifyListeners();
+  }
+
+  TelemetryPoint _snapshot([DateTime? at]) => TelemetryPoint(
+        at: at ?? DateTime.now(),
+        temperature: temperature,
+        humidity: humidity,
+      );
+
+  void _pushHistory() {
+    final now = DateTime.now();
+    if (history.isEmpty) {
+      history.add(_snapshot(now.subtract(const Duration(seconds: 1))));
+      history.add(_snapshot(now));
+      return;
+    }
+    if (now.difference(history.last.at) < _historyInterval) {
+      history[history.length - 1] = _snapshot(now);
+      return;
+    }
+    history.add(_snapshot(now));
+    while (history.length > maxHistory) {
+      history.removeAt(0);
+    }
   }
 
   void toggleLamp() {
@@ -152,13 +213,13 @@ class LenMenProvider extends ChangeNotifier {
       return;
     }
     if (autoMode) {
-      status = 'Đang AUTO — chuyển MANUAL để điều khiển đèn';
+      status = 'Đang AUTO — chuyển MANUAL để bật/tắt đèn sưởi';
       notifyListeners();
       return;
     }
     final next = !lampOn;
     lampOn = next;
-    status = next ? 'Bật đèn từ App' : 'Tắt đèn từ App';
+    status = next ? 'Bật đèn sưởi từ App' : 'Tắt đèn sưởi từ App';
     notifyListeners();
     _mqtt.setLamp(next);
   }
@@ -171,10 +232,30 @@ class LenMenProvider extends ChangeNotifier {
     }
     autoMode = auto;
     status = auto
-        ? 'AUTO: đèn theo nhiệt độ ${AppConfig.tempOnC.toInt()}–${AppConfig.tempOffC.toInt()}°C'
-        : 'MANUAL: điều khiển đèn bằng tay';
+        ? 'AUTO sưởi: <${heatMin.toStringAsFixed(0)}°C bật · ≥${heatMax.toStringAsFixed(0)}°C tắt'
+        : 'MANUAL: điều khiển đèn sưởi bằng tay';
     notifyListeners();
     _mqtt.setAutoMode(auto);
+  }
+
+  /// Gửi khoảng nhiệt độ lên men xuống ESP (lưu EEPROM trên board)
+  void applyHeatRange(double minC, double maxC) {
+    if (!_mqtt.isConnected) {
+      status = 'Chưa kết nối MQTT';
+      notifyListeners();
+      return;
+    }
+    var lo = minC;
+    var hi = maxC;
+    if (lo > hi - 0.5) lo = hi - 0.5;
+    if (lo < 5) lo = 5;
+    if (hi > 45) hi = 45;
+    heatMin = lo;
+    heatMax = hi;
+    status =
+        'Đã gửi ngưỡng sưởi ${lo.toStringAsFixed(0)}–${hi.toStringAsFixed(0)}°C';
+    notifyListeners();
+    _mqtt.setHeatRange(lo, hi);
   }
 
   Future<void> reconnect() => start(force: true);
