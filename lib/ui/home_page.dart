@@ -32,7 +32,11 @@ class _HomePageState extends State<HomePage> {
     final d = context.watch<LenMenProvider>();
     final auth = context.watch<AuthProvider>();
     final live = d.mqttConnected && d.hasTelemetry;
-    final range = _draftRange ?? RangeValues(d.heatMin, d.heatMax);
+    final configured = d.heatConfigured;
+    final range = _draftRange ??
+        (configured
+            ? RangeValues(d.heatMin!, d.heatMax!)
+            : const RangeValues(10, 40));
 
     return Scaffold(
       body: Container(
@@ -186,6 +190,7 @@ class _HomePageState extends State<HomePage> {
                 // Ngưỡng nhiệt chỉnh trên app
                 _HeatRangeCard(
                   range: range,
+                  configured: configured,
                   appliedMin: d.heatMin,
                   appliedMax: d.heatMax,
                   onChanged: (v) => setState(() => _draftRange = v),
@@ -289,6 +294,7 @@ class _MetricTile extends StatelessWidget {
 class _HeatRangeCard extends StatelessWidget {
   const _HeatRangeCard({
     required this.range,
+    required this.configured,
     required this.appliedMin,
     required this.appliedMax,
     required this.onChanged,
@@ -296,16 +302,17 @@ class _HeatRangeCard extends StatelessWidget {
   });
 
   final RangeValues range;
-  final double appliedMin;
-  final double appliedMax;
+  final bool configured;
+  final double? appliedMin;
+  final double? appliedMax;
   final ValueChanged<RangeValues> onChanged;
   final VoidCallback onApply;
 
   @override
   Widget build(BuildContext context) {
-    final dirty =
-        (range.start - appliedMin).abs() > 0.05 ||
-        (range.end - appliedMax).abs() > 0.05;
+    final dirty = !configured ||
+        (range.start - appliedMin!).abs() > 0.05 ||
+        (range.end - appliedMax!).abs() > 0.05;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 14, 16, 12),
@@ -333,8 +340,11 @@ class _HeatRangeCard extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'Dưới ${range.start.toStringAsFixed(0)}°C → bật đèn sưởi\n'
-            'Từ ${range.end.toStringAsFixed(0)}°C trở lên → tắt đèn sưởi',
+            configured
+                ? 'Dưới ${range.start.toStringAsFixed(0)}°C → bật đèn sưởi\n'
+                    'Trong ngưỡng ${range.start.toStringAsFixed(0)}–${range.end.toStringAsFixed(0)}°C → tắt (tiết kiệm điện)'
+                : 'Chưa có ngưỡng trên máy. Kéo chọn khoảng rồi gửi xuống.\n'
+                    'Dưới ${range.start.toStringAsFixed(0)}°C → bật · ${range.start.toStringAsFixed(0)}–${range.end.toStringAsFixed(0)}°C → tắt',
             style: TextStyle(
               fontSize: 12,
               height: 1.4,
@@ -386,7 +396,11 @@ class _HeatRangeCard extends StatelessWidget {
                 disabledBackgroundColor:
                     LenMenTheme.mist.withValues(alpha: 0.5),
               ),
-              child: Text(dirty ? 'Áp dụng xuống máy' : 'Đã đồng bộ với máy'),
+              child: Text(
+                !configured
+                    ? 'Gửi ngưỡng xuống máy'
+                    : (dirty ? 'Áp dụng xuống máy' : 'Đã đồng bộ với máy'),
+              ),
             ),
           ),
         ],
@@ -404,8 +418,8 @@ class _ModeCard extends StatelessWidget {
   });
 
   final bool autoMode;
-  final double heatMin;
-  final double heatMax;
+  final double? heatMin;
+  final double? heatMax;
   final ValueChanged<bool> onChanged;
 
   @override
@@ -431,7 +445,9 @@ class _ModeCard extends StatelessWidget {
                     style: TextStyle(fontWeight: FontWeight.w700)),
                 Text(
                   autoMode
-                      ? 'AUTO sưởi · ${heatMin.toStringAsFixed(0)}–${heatMax.toStringAsFixed(0)}°C'
+                      ? (heatMin == null || heatMax == null
+                          ? 'AUTO · chưa có ngưỡng trên máy'
+                          : 'AUTO sưởi · ${heatMin!.toStringAsFixed(0)}–${heatMax!.toStringAsFixed(0)}°C')
                       : 'MANUAL · chỉnh đèn bằng tay',
                   style: TextStyle(
                     fontSize: 12,

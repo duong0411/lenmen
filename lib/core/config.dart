@@ -5,10 +5,6 @@ class AppConfig {
   static const String defaultChipId = '888';
   static const String deviceName = 'LenMen — Lên men';
 
-  /// Mặc định nếu chưa nhận từ ESP
-  static const double defaultHeatMin = 26.0;
-  static const double defaultHeatMax = 32.0;
-
   static String chipId = defaultChipId;
 
   static void setChipId(String id) {

@@ -132,7 +132,7 @@ jobs:
             - **iOS IPA:** `LenMen.ipa` — bản CI chưa codesign
 
             ## LenMen ESP32
-            Chip ID mặc định `888` — pH, độ ẩm, nhiệt độ, đèn AUTO (26–32°C) / MANUAL.
+            Chip ID mặc định `888` — pH, độ ẩm, nhiệt độ. Đèn AUTO chỉ chạy sau khi bạn tự đặt ngưỡng trên app và gửi xuống ESP32. MANUAL bật/tắt tay.
             MQTT: `wss://mqtt.duynguyen.io.vn/mqtt`
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

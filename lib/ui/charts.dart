@@ -20,7 +20,7 @@ class LenMenCharts extends StatelessWidget {
         ),
         const SizedBox(height: 6),
         Text(
-          'Theo dõi nhiệt độ môi trường theo thời gian (đèn sưởi AUTO)',
+          'Dưới ngưỡng dưới → bật sưởi; trong ngưỡng → tắt tiết kiệm điện',
           style: TextStyle(
             color: LenMenTheme.soft.withValues(alpha: 0.6),
             fontSize: 12,
@@ -189,7 +189,7 @@ class _LineChart extends StatelessWidget {
                     fontSize: 10,
                     color: LenMenTheme.ice.withValues(alpha: 0.8),
                   ),
-                  labelResolver: (_) => 'Tắt sưởi',
+                  labelResolver: (_) => 'Trong ngưỡng',
                 ),
               ),
           ],

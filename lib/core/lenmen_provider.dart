@@ -40,9 +40,11 @@ class LenMenProvider extends ChangeNotifier {
   bool lampOn = false;
   bool autoMode = true;
 
-  /// Ngưỡng sưởi (chỉnh từ app → ESP)
-  double heatMin = AppConfig.defaultHeatMin;
-  double heatMax = AppConfig.defaultHeatMax;
+  /// Ngưỡng sưởi do người dùng gửi xuống ESP. Null = chưa setup.
+  double? heatMin;
+  double? heatMax;
+
+  bool get heatConfigured => heatMin != null && heatMax != null;
 
   String status = 'Chưa kết nối';
   final List<TelemetryPoint> history = [];
@@ -99,8 +101,8 @@ class LenMenProvider extends ChangeNotifier {
     ph = null;
     lampOn = false;
     autoMode = true;
-    heatMin = AppConfig.defaultHeatMin;
-    heatMax = AppConfig.defaultHeatMax;
+    heatMin = null;
+    heatMax = null;
     history.clear();
     lastUpdate = null;
     status = 'Đang kết nối LenMen ${AppConfig.chipId}...';
@@ -232,7 +234,9 @@ class LenMenProvider extends ChangeNotifier {
     }
     autoMode = auto;
     status = auto
-        ? 'AUTO sưởi: <${heatMin.toStringAsFixed(0)}°C bật · ≥${heatMax.toStringAsFixed(0)}°C tắt'
+        ? (heatConfigured
+            ? 'AUTO: <${heatMin!.toStringAsFixed(0)}°C bật · trong ngưỡng ${heatMin!.toStringAsFixed(0)}–${heatMax!.toStringAsFixed(0)}°C tắt'
+            : 'AUTO: chưa có ngưỡng — hãy đặt và gửi xuống máy')
         : 'MANUAL: điều khiển đèn sưởi bằng tay';
     notifyListeners();
     _mqtt.setAutoMode(auto);
